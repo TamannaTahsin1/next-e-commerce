@@ -1,0 +1,50 @@
+"use client";
+import { cn } from "@/lib/utils";
+import { useState } from "react";
+import { MdOutlineKeyboardArrowDown } from "react-icons/md";
+
+const ProductSize = ({ text, dropDownClassName }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [selectedValue, setSelectedValue] = useState("Size");
+  // array of options
+  const options = ["XS", "S", "M", "L", "XL"];
+  return (
+    <div>
+      <div
+        onClick={() => setIsOpen(!isOpen)}
+        className={cn("z-10 flex w-40 items-center cursor-pointer justify-between rounded-xl bg-white px-4 py-2 border", dropDownClassName)}
+      >
+        <h1 className="font-medium text-sm text-gray-600">{selectedValue}</h1>
+        <MdOutlineKeyboardArrowDown
+          className={`${isOpen ? "-rotate-180" : "rotate-0"} duration-300`}
+        />
+      </div>
+      {/* dropdown - options  */}
+      <div
+        className={`${isOpen
+          ? "visible  bg-white text-sm   opacity-100 z-10"
+          : "invisible   opacity-0"
+          } absolute mx-auto  w-40 rounded-xl py-4 border duration-300`}
+      >
+        {options?.map((option, idx) => (
+          <div
+            key={idx}
+            onClick={(e) => {
+              setSelectedValue(e.target.textContent);
+              setIsOpen(false);
+            }}
+            className="px-6 py-2 text-gray-500 hover:bg-gray-100"
+          >
+            {option}
+          </div>
+        ))}
+      </div>
+      {/* dropdown - btn */}
+      <h1 className="z-0 text-[10px] text-gray-700 uppercase font-medium mt-2 ml-1">
+        {text}
+      </h1>
+    </div>
+  );
+};
+
+export default ProductSize;
